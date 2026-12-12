@@ -1,0 +1,353 @@
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+body {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5;
+  background-color: var(--blue-950);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* end reset */
+   
+
+
+
+:root {
+  /* Primary */
+  --blue-500: hsl(215, 51%, 70%);
+  --cyan-400: hsl(178, 100%, 50%);
+
+  /* Neutral */
+  --blue-950: hsl(217, 54%, 11%);
+  --blue-900: hsl(216, 50%, 16%);
+  --blue-800: hsl(215, 32%, 27%);
+  --white: hsl(0, 0%, 100%);
+
+  /* Typography */
+  --font-family: "Outfit", sans-serif;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+}
+
+
+/* end var */
+
+/* body{
+    background-color: var(--blue-950);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+
+}
+
+.main_card{
+    background-color: var(--blue-900);
+    display: flex;
+    flex-direction: column;
+    width:320px ;
+    padding: 20px;
+    border-radius: 20px;;
+    transition: 0.9s;
+}
+.main_card:hover{
+    transform: scale(1.1);
+  
+}
+.main_card-img{
+   border-radius: 10px;
+    width:270px ;
+    height: 270px;
+    align-self: center;
+    transition: .9s;
+}
+.main_card-img:hover{
+
+    background-color: aqua;
+}
+h1 {
+    font-weight: 600;
+    font-size: 20px;
+    color: rgb(255, 255, 254);
+    z-index: 1;
+    padding: 15px 0 15px 0;
+    align-self: start;
+    justify-self: start;
+}
+p{ 
+    padding: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--blue-500);
+}
+.card_meta{
+    display: flex;
+border-bottom: 1px solid var(--blue-500);
+    justify-content: space-between;
+}
+.time{
+    display: flex;
+}
+.time-img{
+    width: 20px;
+    height: 20px;
+    margin-right: 7px;
+}
+.price{
+      display: flex;
+}
+.price-img{
+        width: 20px;
+    height: 20px;
+    margin-right: 7px;
+
+}
+.card_meta-p{
+      font-weight: 600; 
+    color: var(--cyan-400);
+}
+.bottom_of_card{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.bottom_of_card-img{
+    width: 45px;
+    height: 45px;
+    padding: 10px;
+display: block;
+object-fit: cover;
+}
+.bottom_of_card_h2
+{
+    font-size: 14px;
+     font-size: 14px;
+     align-self: center;
+     margin: 0;
+     letter-spacing: 1;
+          color: var(--blue-500);
+      font-weight: 700;
+          
+}
+.bottom_of_card_p{
+    padding: 0;
+    margin: 0;
+        font-size: 14px;
+     font-size: 14px;
+     align-self: center;
+     margin: 0;
+     letter-spacing: 1;
+  color: rgb(255, 255, 255);
+}
+
+.main_card__image {
+  position: relative;
+  width: 270px;
+  height: 270px;
+  align-self: center;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.main_card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+} */
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ========== Base ========== */
+body {
+  font-family: var(--font-family);
+  font-weight: var(--fw-regular);
+  font-size: 18px;
+  line-height: 1.5;
+  background-color: var(--blue-950);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========== Card ========== */
+.main_card {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  padding: 20px;
+  background-color: var(--blue-900);
+  border-radius: 20px;
+}
+
+/* ========== Image + overlay ========== */
+.main_card__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.main_card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* الـ overlay: مخفي في الأول */
+.main_card__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--cyan-400);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* الأيقونة: مخفية في الأول، في النص */
+.main_card__eye {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* لما الماوس يقف على الصورة */
+.main_card__image:hover::after {
+  opacity: 0.6;
+}
+
+.main_card__image:hover .main_card__eye {
+  opacity: 1;
+}
+
+/* ========== Title + description ========== */
+.main_card__title {
+  margin-top: 16px;
+  font-size: 20px;
+  font-weight: var(--fw-semibold);
+  color: var(--white);
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.main_card__title:hover {
+  color: var(--cyan-400);
+}
+
+.main_card__desc {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: var(--fw-light);
+  color: var(--blue-500);
+}
+
+/* ========== Meta (price + time) ========== */
+.main_card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--blue-800);
+}
+
+.main_card__price,
+.main_card__time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.main_card__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.main_card__price-text {
+  font-weight: var(--fw-semibold);
+  color: var(--cyan-400);
+}
+
+.main_card__time p {
+  font-weight: var(--fw-light);
+  color: var(--blue-500);
+}
+
+/* ========== Creator ========== */
+.main_card__creator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--blue-500);
+}
+
+.main_card__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid white;
+}
+
+.main_card__artist {
+  color: var(--white);
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.main_card__artist:hover {
+  color: var(--cyan-400);
+}
